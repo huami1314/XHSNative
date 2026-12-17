@@ -372,6 +372,13 @@
 }
 %end
 
+// 从笔记页往回滑时底下那条「松手问点点」
+%hook XYPHBottomHintViewHelper
++ (BOOL)enableShowBottomHint {
+    return XHSNativeConfig.shared.isDotsDisabled ? NO : %orig;
+}
+%end
+
 %hook XYHomeDotsSwipeInstaller
 + (id)installWithHost:(id)host pager:(id)pager finishPagerHandoff:(id)handoff {
     return XHSNativeConfig.shared.isDotsDisabled ? nil : %orig;
