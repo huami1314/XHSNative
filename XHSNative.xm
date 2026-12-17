@@ -104,6 +104,7 @@
 %hook XYPHHomeTabbarController
 
 - (void)showBadgeWithValue:(NSString *)value forTabBarId:(NSString *)name {
+    if ([name isEqualToString:@"message"] && [XHSNativeConfig.shared isOn:kXHSNativeHideMessageBadge]) value = nil;
     if (self == XHSNativeConfig.shared.tabBarController && [XHSNativeHelper hasRebuiltTabs] && name.length) {
         NSArray *names = [XHSNativeHelper legacyTabNames:self];
         NSUInteger index = [names indexOfObject:name];

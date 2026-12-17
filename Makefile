@@ -29,7 +29,7 @@ TWEAK_NAME = XHSNative
 RELEASE_VERSION := $(shell awk -F'"' '/define XHSNativeVersion / {sub(/[^0-9.].*/, "", $$2); print $$2}' XHSNativeConfig.h)
 PACKAGE_VERSION = $(RELEASE_VERSION)
 
-XHSNative_FILES = XHSNative.xm XHSNativeLegacyHooks.xm XHSNativeHelper.m XHSNativeConfig.m XHSNativeSave.m XHSNativeLegacy.m XHSNativeViewState.m Artwork.S
+XHSNative_FILES = XHSNative.xm XHSNativeLegacyHooks.xm XHSNativeExtras.xm XHSNativeHelper.m XHSNativeConfig.m XHSNativeSave.m XHSNativeLegacy.m XHSNativeViewState.m Artwork.S
 XHSNative_CFLAGS = -fobjc-arc -w
 XHSNative_STRIP_FLAGS = -x
 XHSNative_FRAMEWORKS = UIKit QuartzCore Photos AVFoundation CoreMedia ImageIO

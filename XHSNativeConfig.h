@@ -22,6 +22,14 @@ extern NSString *const kXHSNativeDisableDots;   // 禁用点点 AI，默认关
 extern NSString *const kXHSNativeNoWatermark;   // 无水印保存，默认关
 extern NSString *const kXHSNativeIgnoreNoSave;  // 解除保存限制：作者关闭保存的笔记也能保存，默认关
 extern NSString *const kXHSNativeDisableGlass;  // 禁用液态玻璃：底栏、顶栏和各处玻璃都不加载，重启生效，默认关
+// 精简：都默认关，用 isOn: 读
+extern NSString *const kXHSNativeRemoveAds;     // 去除开屏广告和首页信息流里的广告
+extern NSString *const kXHSNativeRemoveLive;    // 去除首页信息流里的直播卡片
+extern NSString *const kXHSNativeHideDanmaku;   // 隐藏视频页的弹幕按钮
+extern NSString *const kXHSNativeHideFollowDot; // 隐藏首页「关注」上的红点
+extern NSString *const kXHSNativeHideMessageBadge; // 隐藏底栏「消息」的角标
+extern NSString *const kXHSNativeHideVideoSearchBar; // 隐藏视频页底部的相关搜索/热点栏
+extern NSString *const kXHSNativeVideoFill;        // 视频铺满整屏，收回给旧互动栏留的那截
 extern NSString *const kXHSNativeGlassNote;
 extern NSString *const kXHSNativeGlassSearch;
 extern NSString *const kXHSNativeGlassComments;
@@ -63,6 +71,7 @@ extern NSString *const kXHSNativeBarSearch;
 @property (class, nonatomic, readonly) NSArray<NSString *> *allTabs;
 
 - (BOOL)boolForKey:(NSString *)key;
+- (BOOL)isOn:(NSString *)key;  // 默认关的开关
 - (BOOL)isDotsDisabled;
 - (BOOL)isNoWatermarkEnabled;
 - (BOOL)isSaveRestrictionIgnored;

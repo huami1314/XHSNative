@@ -18,6 +18,13 @@ NSString *const kXHSNativeDisableDots = @"XHSNative.disableDots";
 NSString *const kXHSNativeNoWatermark = @"XHSNative.noWatermark";
 NSString *const kXHSNativeIgnoreNoSave = @"XHSNative.ignoreNoSave";
 NSString *const kXHSNativeDisableGlass = @"XHSNative.disableGlass";
+NSString *const kXHSNativeRemoveAds = @"XHSNative.removeAds";
+NSString *const kXHSNativeRemoveLive = @"XHSNative.removeLive";
+NSString *const kXHSNativeHideDanmaku = @"XHSNative.hideDanmaku";
+NSString *const kXHSNativeHideFollowDot = @"XHSNative.hideFollowDot";
+NSString *const kXHSNativeHideMessageBadge = @"XHSNative.hideMessageBadge";
+NSString *const kXHSNativeHideVideoSearchBar = @"XHSNative.hideVideoSearchBar";
+NSString *const kXHSNativeVideoFill = @"XHSNative.videoFill";
 NSString *const kXHSNativeGlassNote = @"XHSNative.glass.note";
 NSString *const kXHSNativeGlassSearch = @"XHSNative.glass.search";
 NSString *const kXHSNativeGlassComments = @"XHSNative.glass.comments";
@@ -70,6 +77,10 @@ static NSString *const kTabTitleSize = @"XHSNative.tabTitleSize";
 - (BOOL)boolForKey:(NSString *)key {
     id value = [[[self class] defaults] objectForKey:key];
     return value ? [value boolValue] : YES;
+}
+
+- (BOOL)isOn:(NSString *)key {
+    return [[[self class] defaults] boolForKey:key];
 }
 
 - (BOOL)isDotsDisabled {

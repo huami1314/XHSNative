@@ -1186,6 +1186,16 @@ static void darken(UIView *glass) {
     [rows addObject:row(@"label", rowTitle(@"禁用点点 AI 后重启小红书生效。\n双击放大的图片，再双击缩回。\n解除保存限制后，作者关闭了保存的笔记也能保存。"), @"features.note")];
     [rows addObject:gap(24)];
 
+    [rows addObject:row(@"label", rowTitle(@"精简"), @"trim.heading")];
+    [rows addObject:gap(8)];
+    for (NSArray *option in @[@[@"去除广告", kXHSNativeRemoveAds], @[@"去除直播卡片", kXHSNativeRemoveLive], @[@"隐藏弹幕按钮", kXHSNativeHideDanmaku],
+                              @[@"隐藏关注红点", kXHSNativeHideFollowDot], @[@"隐藏消息角标", kXHSNativeHideMessageBadge],
+                              @[@"视频全屏铺满", kXHSNativeVideoFill], @[@"隐藏视频底部栏", kXHSNativeHideVideoSearchBar]])
+        [rows addObject:switchRow(option[0], [config isOn:option[1]], [@"pref." stringByAppendingString:option[1]])];
+    [rows addObject:gap(8)];
+    [rows addObject:row(@"label", rowTitle(@"去除广告包括开屏广告和首页信息流里的广告。\n首页下拉刷新后生效。"), @"trim.note")];
+    [rows addObject:gap(24)];
+
     [rows addObject:row(@"label", rowTitle(@"液态玻璃"), @"glass.heading")];
     [rows addObject:gap(8)];
     for (NSArray *option in @[@[@"视频", kXHSNativeGlassVideo], @[@"搜索栏", kXHSNativeGlassSearch], @[@"图文笔记", kXHSNativeGlassNote],

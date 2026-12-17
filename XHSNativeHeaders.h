@@ -26,6 +26,7 @@
 @end
 
 @interface XYPHHomeTabbarController : XYTabbarController <UITabBarControllerDelegate>
+- (void)removeBadgeForTabBarId:(NSString *)name;
 @end
 
 @interface XYPHNavigationViewController : UINavigationController
