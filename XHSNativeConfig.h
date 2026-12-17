@@ -22,14 +22,19 @@ extern NSString *const kXHSNativeDisableDots;   // 禁用点点 AI，默认关
 extern NSString *const kXHSNativeNoWatermark;   // 无水印保存，默认关
 extern NSString *const kXHSNativeIgnoreNoSave;  // 解除保存限制：作者关闭保存的笔记也能保存，默认关
 extern NSString *const kXHSNativeDisableGlass;  // 禁用液态玻璃：底栏、顶栏和各处玻璃都不加载，重启生效，默认关
-// 精简：都默认关，用 isOn: 读
+// 精简和其它后加的功能：都默认关，用 isOn: 读
 extern NSString *const kXHSNativeRemoveAds;     // 去除开屏广告和首页信息流里的广告
 extern NSString *const kXHSNativeRemoveLive;    // 去除首页信息流里的直播卡片
 extern NSString *const kXHSNativeHideDanmaku;   // 隐藏视频页的弹幕按钮
 extern NSString *const kXHSNativeHideFollowDot; // 隐藏首页「关注」上的红点
 extern NSString *const kXHSNativeHideMessageBadge; // 隐藏底栏「消息」的角标
+extern NSString *const kXHSNativeAvatarDownload;   // 头像、封面大图下方加「保存」
+extern NSString *const kXHSNativeShowViewCount;    // 视频笔记底部显示浏览量（要服务器下发）
 extern NSString *const kXHSNativeHideVideoSearchBar; // 隐藏视频页底部的相关搜索/热点栏
 extern NSString *const kXHSNativeVideoFill;        // 视频铺满整屏，收回给旧互动栏留的那截
+extern NSString *const kXHSNativeForceCopy;        // 解除禁止复制：长按正文复制全文
+extern NSString *const kXHSNativeVoiceDownload;      // 评论长按面板加「保存语音」
+extern NSString *const kXHSNativeStickerDownload;    // 评论长按面板加「保存表情」
 extern NSString *const kXHSNativeGlassNote;
 extern NSString *const kXHSNativeGlassSearch;
 extern NSString *const kXHSNativeGlassComments;

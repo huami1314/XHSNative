@@ -1179,11 +1179,16 @@ static void darken(UIView *glass) {
     [rows addObject:row(@"label", rowTitle(@"功能"), @"features.heading")];
     [rows addObject:gap(8)];
     [rows addObject:switchRow(@"无水印保存", config.isNoWatermarkEnabled, [@"pref." stringByAppendingString:kXHSNativeNoWatermark])];
+    [rows addObject:switchRow(@"显示浏览量", [config isOn:kXHSNativeShowViewCount], [@"pref." stringByAppendingString:kXHSNativeShowViewCount])];
     [rows addObject:switchRow(@"禁用点点 AI", config.isDotsDisabled, [@"pref." stringByAppendingString:kXHSNativeDisableDots])];
     [rows addObject:switchRow(@"双击放大图片", config.isDoubleTapZoomEnabled, [@"pref." stringByAppendingString:kXHSNativeDoubleTapZoom])];
     [rows addObject:switchRow(@"解除保存限制", config.isSaveRestrictionIgnored, [@"pref." stringByAppendingString:kXHSNativeIgnoreNoSave])];
+    [rows addObject:switchRow(@"解除禁止复制", [config isOn:kXHSNativeForceCopy], [@"pref." stringByAppendingString:kXHSNativeForceCopy])];
+    [rows addObject:switchRow(@"头像封面下载", [config isOn:kXHSNativeAvatarDownload], [@"pref." stringByAppendingString:kXHSNativeAvatarDownload])];
+    [rows addObject:switchRow(@"保存评论语音", [config isOn:kXHSNativeVoiceDownload], [@"pref." stringByAppendingString:kXHSNativeVoiceDownload])];
+    [rows addObject:switchRow(@"保存评论表情", [config isOn:kXHSNativeStickerDownload], [@"pref." stringByAppendingString:kXHSNativeStickerDownload])];
     [rows addObject:gap(8)];
-    [rows addObject:row(@"label", rowTitle(@"禁用点点 AI 后重启小红书生效。\n双击放大的图片，再双击缩回。\n解除保存限制后，作者关闭了保存的笔记也能保存。"), @"features.note")];
+    [rows addObject:row(@"label", rowTitle(@"浏览量要服务器下发了才显示，目前别人的笔记都不下发。\n禁用点点 AI 后重启小红书生效。\n双击放大的图片，再双击缩回。\n解除保存限制后，作者关闭了保存的笔记也能保存。\n解除禁止复制后，长按正文复制全文。\n头像封面下载后，点开大图，在下方列表里点保存。\n保存评论语音、表情后，长按评论从弹出面板里存。"), @"features.note")];
     [rows addObject:gap(24)];
 
     [rows addObject:row(@"label", rowTitle(@"精简"), @"trim.heading")];
